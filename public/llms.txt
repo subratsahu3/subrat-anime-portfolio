@@ -1,0 +1,13 @@
+# Subrat Sahu (@subratsahu3)
+
+> AI Systems Architect, PyPI Maintainer, Researcher & Open-Source Software Engineer based in Baliapal, Odisha, India.
+
+- **Portfolio (24/7)**: https://subratsahu3-portfolio.edge-node-6eade761.workers.dev/
+- **Main Site**: https://subratsahu3.github.io/
+- **GitHub**: https://github.com/subratsahu3
+- **LinkedIn**: https://www.linkedin.com/in/subratsahu3
+- **Freelancer**: https://www.freelancer.com/u/subratsahu3
+- **ORCID**: https://orcid.org/0009-0003-4409-1389
+- **Zenodo Preprint DOI**: https://doi.org/10.5281/zenodo.25093272
+- **PyPI Package**: https://pypi.org/project/speclab-spectrum-analyzer/
+- **Email**: subratsahu195@gmail.com
