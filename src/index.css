@@ -1,0 +1,532 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #030206;
+  --surface: #08050d;
+  --crimson: #dc2626;
+  --crimson-bright: #ef4444;
+  --purple: #9333ea;
+  --purple-deep: #6b21a8;
+  --mix-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 32%, #9333ea 74%, #6b21a8 100%);
+}
+
+html {
+  background-color: var(--bg-void);
+  color: #ffffff;
+  font-family: 'General Sans', 'Inter', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-void);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #030206;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dc2626, #9333ea);
+  border-radius: 999px;
+}
+
+.text-mix {
+  background: var(--mix-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-mix {
+  background: var(--mix-gradient);
+}
+
+/* ================================================================
+   TRANSPARENT 3D CRYSTAL GLASS (Clear Quartz + Sharp Facet Rims)
+   ================================================================ */
+
+/* Slim centered transparent crystal navbar */
+.reel-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(18, 10, 28, 0.16) 55%,
+    rgba(6, 3, 12, 0.22) 100%
+  );
+  backdrop-filter: blur(12px) saturate(165%);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(168, 85, 247, 0.3);
+}
+
+/* Transparent 3D Crystal list row (Services / Skills / Contact) */
+.reel-row {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.015) 48%,
+    rgba(147, 51, 234, 0.05) 100%
+  );
+  backdrop-filter: blur(10px) saturate(155%);
+  -webkit-backdrop-filter: blur(10px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+    inset 1.5px 0 0 rgba(239, 68, 68, 0.34),
+    inset -1.5px 0 0 rgba(168, 85, 247, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  transform-style: preserve-3d;
+  transition: border-color 0.28s ease, background 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.reel-row:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(220, 38, 38, 0.07) 46%,
+    rgba(147, 51, 234, 0.09) 100%
+  );
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, 0.5),
+    0 0 28px -6px rgba(220, 38, 38, 0.58),
+    0 0 34px -6px rgba(147, 51, 234, 0.6),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+    inset 1.5px 0 0 rgba(239, 68, 68, 0.5),
+    inset -1.5px 0 0 rgba(168, 85, 247, 0.52);
+  transform: perspective(900px) translateX(6px) translateZ(10px);
+}
+
+/* Transparent 3D Crystal Card (Projects / LiquidCard) */
+.reel-card,
+.liquid-card {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.015) 44%,
+    rgba(147, 51, 234, 0.055) 78%,
+    rgba(220, 38, 38, 0.045) 100%
+  );
+  backdrop-filter: blur(11px) saturate(160%);
+  -webkit-backdrop-filter: blur(11px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.44),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.54),
+    inset 1.5px 0 1px rgba(239, 68, 68, 0.36),
+    inset -1.5px 0 1px rgba(168, 85, 247, 0.38),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.16);
+  transform-style: preserve-3d;
+  transition: border-color 0.3s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+}
+
+.reel-card:hover,
+.liquid-card:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 28px 66px rgba(0, 0, 0, 0.58),
+    0 0 36px -6px rgba(220, 38, 38, 0.65),
+    0 0 42px -6px rgba(147, 51, 234, 0.68),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.7),
+    inset 1.5px 0 1px rgba(239, 68, 68, 0.55),
+    inset -1.5px 0 1px rgba(168, 85, 247, 0.58);
+}
+
+/* Transparent 3D Crystal Toolkit Pill */
+.toolkit-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.018) 55%,
+    rgba(147, 51, 234, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+    inset 1px 0 0 rgba(239, 68, 68, 0.3),
+    inset -1px 0 0 rgba(168, 85, 247, 0.32);
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.toolkit-pill:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: perspective(600px) translateY(-4px) rotateX(6deg);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.52),
+    0 0 26px -6px rgba(220, 38, 38, 0.68),
+    0 0 26px -6px rgba(147, 51, 234, 0.68),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.68);
+}
+
+/* Primary & Outline Transparent Crystal Pill Buttons */
+.btn-crimson {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.65) 0%, rgba(147, 51, 234, 0.65) 100%);
+  backdrop-filter: blur(10px) saturate(165%);
+  -webkit-backdrop-filter: blur(10px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.42),
+    0 0 28px -4px rgba(220, 38, 38, 0.72),
+    0 0 28px -6px rgba(147, 51, 234, 0.72),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.58);
+  transition: transform 0.25s ease, background 0.35s ease, box-shadow 0.3s ease;
+}
+
+.btn-crimson:hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.78) 0%, rgba(168, 85, 247, 0.78) 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.52),
+    0 0 38px -2px rgba(239, 68, 68, 0.85),
+    0 0 38px -4px rgba(168, 85, 247, 0.85),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.36),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), rgba(147, 51, 234, 0.16));
+}
+
+/* ================================================================
+   EXACT HERO SHATTERED DARK BEAM / X-FRAME (step_39.png)
+   Full-height portrait cut across by sharp dark obsidian diagonal
+   beams with glowing crimson-red + royal-purple neon edges.
+   ================================================================ */
+.hero-crack-beam {
+  position: absolute;
+  pointer-events: none;
+  background: #030206;
+  box-shadow:
+    0 0 0 1.5px rgba(220, 38, 38, 0.75),
+    0 0 22px rgba(220, 38, 38, 0.75),
+    0 0 42px rgba(147, 51, 234, 0.6);
+}
+
+/* Exact Tilted 3D Floating Neon Card from step_7_shot_1.png */
+.about-reel-frame {
+  transform: perspective(1000px) rotate(-8deg) rotateY(-12deg) rotateX(6deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.9),
+    0 0 0 1.5px rgba(239, 68, 68, 0.8),
+    0 0 42px -4px rgba(220, 38, 38, 0.75),
+    0 0 68px -6px rgba(147, 51, 234, 0.78);
+}
+
+.about-reel-frame:hover {
+  transform: perspective(1000px) rotate(0deg) rotateY(0deg) rotateX(0deg) translateY(-6px);
+  box-shadow:
+    0 42px 92px rgba(0, 0, 0, 0.92),
+    0 0 0 2px rgba(168, 85, 247, 0.9),
+    0 0 56px -2px rgba(239, 68, 68, 0.88),
+    0 0 84px -4px rgba(147, 51, 234, 0.88);
+}
+
+/* Rotating conic neon border on collector ProfileCard */
+@keyframes cardBorderSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.profile-border-spin {
+  animation: cardBorderSpin 5.5s linear infinite;
+}
+
+/* Holographic foil sweep on ProfileCard hover */
+@keyframes cardShineSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(220%) skewX(-22deg); }
+}
+
+.profile-foil-sweep {
+  animation: cardShineSweep 3.8s ease-in-out infinite;
+}
+
+/* Clean scroll reveal with smooth spring ease */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  filter: blur(5px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Top crimson-purple scroll progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  z-index: 60;
+  background: linear-gradient(90deg, #dc2626, #ef4444, #a855f7, #7e22ce);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.9), 0 0 18px rgba(147, 51, 234, 0.85);
+}
+
+/* Pulsing neon shimmer along Hero X-beams */
+@keyframes beamPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1.5px rgba(220, 38, 38, 0.72),
+      0 0 22px rgba(220, 38, 38, 0.72),
+      0 0 42px rgba(147, 51, 234, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(239, 68, 68, 0.95),
+      0 0 34px rgba(239, 68, 68, 0.95),
+      0 0 64px rgba(168, 85, 247, 0.85);
+  }
+}
+
+.hero-crack-beam {
+  animation: beamPulse 3.4s ease-in-out infinite;
+}
+
+/* Sweeping diagonal energy slash */
+@keyframes slashSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.reel-card,
+.reel-row,
+.toolkit-pill {
+  position: relative;
+  overflow: hidden;
+}
+
+.reel-card::before,
+.reel-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(239, 68, 68, 0.2) 45%,
+    rgba(168, 85, 247, 0.24) 55%,
+    transparent 80%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reel-card:hover::before,
+.reel-row:hover::before {
+  transform: translateX(140%) skewX(-18deg);
+}
+
+/* Gentle continuous floating on the 3D tilted About portrait card */
+@keyframes float3DCard {
+  0%, 100% {
+    transform: perspective(1000px) rotate(-8deg) rotateY(-12deg) rotateX(6deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1000px) rotate(-6.5deg) rotateY(-8deg) rotateX(3deg) translateY(-14px);
+  }
+}
+
+.about-reel-frame {
+  animation: float3DCard 5.6s ease-in-out infinite;
+}
+
+.about-reel-frame:hover {
+  animation: none;
+}
+
+/* Hero entrance after preloader */
+@keyframes heroRise {
+  0% { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.hero-enter-1 { animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.hero-enter-2 { animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+.hero-enter-3 { animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+.hero-enter-4 { animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
+
+/* Breathing ambient crimson-purple cloud glows */
+@keyframes haloBreathe {
+  0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.46; }
+  50% { transform: translateY(-54%) scale(1.12); opacity: 0.66; }
+}
+
+.halo-breathe {
+  animation: haloBreathe 7s ease-in-out infinite;
+}
+
+/* Preloader fade exit */
+@keyframes preloaderOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+.preloader-exit {
+  animation: preloaderOut 0.55s ease forwards;
+}
+
+/* 7 Random Cinematic Preloader Modes */
+@keyframes cutoutZoom {
+  0% { transform: scale(1); opacity: 1; }
+  55% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(16); opacity: 0; }
+}
+.loader-cutout-exit {
+  animation: cutoutZoom 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes letterTilePop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.82); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.loader-letter-in {
+  animation: letterTilePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes portfolioZoomOut {
+  0% { transform: scale(0.72); opacity: 1; filter: blur(0px); }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(3.2); opacity: 0; filter: blur(8px); }
+}
+.loader-portfolio-exit {
+  animation: portfolioZoomOut 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes curtainLeftOpen {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-102%); }
+}
+@keyframes curtainRightOpen {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(102%); }
+}
+.loader-curtain-left {
+  animation: curtainLeftOpen 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.loader-curtain-right {
+  animation: curtainRightOpen 0.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes barUpOut {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-102%); }
+}
+@keyframes barDownOut {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(102%); }
+}
+.loader-bar-up {
+  animation: barUpOut 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.loader-bar-down {
+  animation: barDownOut 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes rapidFlash {
+  0% { transform: scale(1.08); opacity: 0.4; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.04); opacity: 0.85; }
+}
+.loader-rapid-frame {
+  animation: rapidFlash 0.24s ease-out both;
+}
+
+/* Sharingan overlay animations (kept silent on eye button) */
+@keyframes mangekyoFade {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes mangekyoFlash {
+  0% { background: radial-gradient(circle at center, rgba(220, 38, 38, 0.4), rgba(3, 2, 6, 0.94) 65%); opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes mangekyoPop {
+  0% { transform: scale(0.25) rotate(-140deg); opacity: 0; }
+  26% { transform: scale(1.05) rotate(0deg); opacity: 1; }
+  78% { transform: scale(1) rotate(12deg); opacity: 1; }
+  100% { transform: scale(1.35) rotate(65deg); opacity: 0; }
+}
+@keyframes mangekyoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.mangekyo-backdrop { animation: mangekyoFade 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.mangekyo-flash { animation: mangekyoFlash 1.85s ease-out forwards; }
+.mangekyo-eye-pop { animation: mangekyoPop 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.mangekyo-spin { animation: mangekyoSpin 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ProjectModal 3D Apple Liquid Glass compatibility */
+.glass-chip {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.glass-chip-reiatsu {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(147, 51, 234, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+.glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 50%, rgba(147, 51, 234, 0.05) 100%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.52),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 1.5px 0 0 rgba(239, 68, 68, 0.34),
+    inset -1.5px 0 0 rgba(168, 85, 247, 0.36);
+}
+.btn-reiatsu-solid {
+  background: var(--mix-gradient);
+  box-shadow: 0 0 24px -4px rgba(220, 38, 38, 0.65);
+}
+.text-reiatsu {
+  background: var(--mix-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
