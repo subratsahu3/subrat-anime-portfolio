@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "subrat-anime-portfolio",
+  "name": "subratsahu3-portfolio",
   "compatibility_date": "2026-12-17",
   "observability": {
     "enabled": true
