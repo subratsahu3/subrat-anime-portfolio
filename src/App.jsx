@@ -506,7 +506,11 @@ export default function App() {
 
             <div className="flex flex-col gap-3">
               {SERVICES.map((service, idx) => (
-                <Reveal key={service.id} delay={idx * 65}>
+                <Reveal
+                  key={service.id}
+                  delay={idx * 55}
+                  variant={idx % 2 === 0 ? 'left' : 'right'}
+                >
                   <a
                     href="#contact"
                     onClick={(e) => handleNavClick(e, '#contact')}
@@ -520,8 +524,8 @@ export default function App() {
                         <h3 className="text-sm sm:text-base font-bold text-white truncate">
                           {service.title}
                         </h3>
-                        <p className="text-[11px] font-mono text-white/50 mt-0.5">
-                          {service.priceLabel}: {service.price}
+                        <p className="text-[11px] font-mono text-white/55 mt-0.5 truncate">
+                          {service.summary}
                         </p>
                       </div>
                     </div>
@@ -543,7 +547,11 @@ export default function App() {
           <div className="max-w-2xl mx-auto relative z-10">
             <div className="flex flex-col gap-3 mb-10">
               {TECHNICAL_SKILLS.map((skill, idx) => (
-                <Reveal key={skill.title} delay={idx * 55}>
+                <Reveal
+                  key={skill.title}
+                  delay={idx * 50}
+                  variant={idx % 2 === 0 ? 'right' : 'left'}
+                >
                   <div className="reel-row rounded-lg px-6 py-4 flex items-center justify-between gap-4">
                     <div className="relative z-10">
                       <h3 className="text-sm sm:text-base font-bold text-white">
@@ -612,7 +620,7 @@ export default function App() {
 
             <div className="flex flex-wrap justify-center gap-3">
               {TECH_STACK.map((tool, idx) => (
-                <Reveal key={tool.name} delay={idx * 45}>
+                <Reveal key={tool.name} delay={idx * 38} variant="flip">
                   <div className="toolkit-pill rounded-lg px-4 py-2.5 inline-flex items-center gap-2.5">
                     <span
                       className="w-6 h-6 rounded flex items-center justify-center font-mono font-bold text-[10px]"

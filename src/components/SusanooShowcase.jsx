@@ -28,12 +28,12 @@ export default function SusanooShowcase({ projects, onOpenProject, replayKey }) 
 
       setSusanooProgress(clamped);
 
-      // Sync project cards appearing one by one with the Susanoo rise
+      // Sync project cards smoothly BOTH when scrolling down and back up
       const targetVisible = Math.min(
         projects.length,
         Math.floor(clamped * (projects.length + 1.4))
       );
-      setRevealedCount((prev) => Math.max(prev, targetVisible));
+      setRevealedCount(targetVisible);
     };
 
     window.addEventListener('scroll', update, { passive: true });
@@ -276,20 +276,26 @@ export default function SusanooShowcase({ projects, onOpenProject, replayKey }) 
         </div>
       </div>
 
-      {/* Project Cards: appear ONE BY ONE smoothly synced to Susanoo rising (pure GPU transform/opacity) */}
-      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Project Cards: 3D flip-rise entrance one by one synced smoothly with Susanoo */}
+      <div
+        className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        style={{ perspective: '1200px' }}
+      >
         {projects.map((project, idx) => {
           const isShown = idx < revealedCount;
+          const colTilt = idx % 3 === 0 ? -8 : idx % 3 === 2 ? 8 : 0;
           return (
             <div
               key={project.id}
               style={{
-                transitionDelay: `${(idx % 3) * 65}ms`,
+                transitionDelay: isShown ? `${(idx % 3) * 70}ms` : '0ms',
+                transform: isShown
+                  ? 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)'
+                  : `perspective(950px) rotateX(16deg) rotateY(${colTilt}deg) translateY(34px) scale(0.93)`,
+                transformStyle: 'preserve-3d',
               }}
-              className={`transition-[opacity,transform] duration-500 ease-out will-change-transform ${
-                isShown
-                  ? 'opacity-100 translate-y-0 scale-100'
-                  : 'opacity-0 translate-y-8 scale-[0.97] pointer-events-none'
+              className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+                isShown ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
               <LiquidCard
