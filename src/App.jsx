@@ -134,8 +134,11 @@ export default function App() {
     };
   }, []);
 
-  // Smooth mouse-driven 3D parallax on the Hero (lerped via rAF)
+  // Smooth mouse-driven 3D parallax on desktop only (disabled on touch/Android to eliminate lag)
   useEffect(() => {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover) return;
+
     let raf;
     let cx = 0;
     let cy = 0;
@@ -320,10 +323,6 @@ export default function App() {
                     backgroundPosition: '70% 22%',
                     transform: `translate3d(${v.tx * ease + px}px, ${v.ty * ease + py + ease * 45}px, ${v.tz * ease}px) rotateX(${v.rx * ease - parallax.y * 3}deg) rotateY(${v.ry * ease + parallax.x * 3.5}deg) rotateZ(${v.rz * ease}deg) scale(${1.04 - (1 - v.scale) * ease})`,
                     opacity: 1 - ease * 0.78,
-                    filter:
-                      ease > 0.04
-                        ? `drop-shadow(0 0 ${Math.round(ease * 18)}px rgba(220,38,38,0.65))`
-                        : 'none',
                     transition: 'transform 55ms linear, opacity 65ms linear',
                   }}
                 />

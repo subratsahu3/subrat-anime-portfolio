@@ -276,7 +276,7 @@ export default function SusanooShowcase({ projects, onOpenProject, replayKey }) 
         </div>
       </div>
 
-      {/* Project Cards: appear ONE BY ONE smoothly synced to Susanoo rising */}
+      {/* Project Cards: appear ONE BY ONE smoothly synced to Susanoo rising (pure GPU transform/opacity) */}
       <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project, idx) => {
           const isShown = idx < revealedCount;
@@ -284,12 +284,12 @@ export default function SusanooShowcase({ projects, onOpenProject, replayKey }) 
             <div
               key={project.id}
               style={{
-                transitionDelay: `${(idx % 3) * 85}ms`,
+                transitionDelay: `${(idx % 3) * 65}ms`,
               }}
-              className={`transition-all duration-700 ease-out ${
+              className={`transition-[opacity,transform] duration-500 ease-out will-change-transform ${
                 isShown
-                  ? 'opacity-100 translate-y-0 scale-100 blur-0'
-                  : 'opacity-0 translate-y-12 scale-95 blur-[6px] pointer-events-none'
+                  ? 'opacity-100 translate-y-0 scale-100'
+                  : 'opacity-0 translate-y-8 scale-[0.97] pointer-events-none'
               }`}
             >
               <LiquidCard
