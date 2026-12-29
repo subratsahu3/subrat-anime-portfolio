@@ -16,9 +16,9 @@ export const PROFILE = {
   pypi: 'https://pypi.org/project/speclab-spectrum-analyzer/',
   orcid: 'https://orcid.org/0009-0003-4409-1389',
   zenodo: 'https://doi.org/10.5281/zenodo.25093272',
-  resumeUrl: 'https://subratsahu3.github.io/Subrat_Sahu_Resume.pdf',
-  livePortfolio: 'https://subratsahu3.github.io/',
-  instagram: 'https://instagram.com/',
+  resumeUrl: 'https://subratsahu.me/Subrat_Sahu_Resume.pdf',
+  livePortfolio: 'https://subratsahu.me/',
+  instagram: 'https://www.instagram.com/subratsahu_3/',
   instagramHandle: 'Instagram · DM Open',
   freelanceLabel: 'Available for Freelance',
   freelanceSub: 'Remote AI · Web · Python Projects',
@@ -94,7 +94,7 @@ export const PROJECTS = [
       'Interactive showcase spanning 10 low-level engineering engines including ContextMux, AdaptivePID, NanoHNSW, DeltaCRDT, DeterministicChaos, CoalesceMux, CompactMMR, EphemeralRing, HeapSentinel & SchemaDrift.',
     tags: ['TypeScript', 'CRDT', 'HNSW', 'PID'],
     variant: 'grid',
-    url: 'https://subratsahu3.github.io/systems/',
+    url: 'https://subratsahu.me/systems/',
   },
   {
     id: '06',
@@ -105,7 +105,7 @@ export const PROJECTS = [
       'Observability and evaluation workbench for inspecting multi-agent execution traces, detecting regressions, and validating deterministic replay across complex prompts.',
     tags: ['Python', 'TypeScript', 'Tracing', 'Evals'],
     variant: 'bars',
-    url: 'https://subratsahu3.github.io/traceforge-ai/',
+    url: 'https://subratsahu.me/traceforge-ai/',
   },
   {
     id: '07',
@@ -116,7 +116,7 @@ export const PROJECTS = [
       'Autonomous content analysis and vulnerability triage suite engineered for rapid security review, signal extraction, and structured reporting workflows.',
     tags: ['Python', 'Security', 'AI', 'Automation'],
     variant: 'shield',
-    url: 'https://subratsahu3.github.io/shiroe/',
+    url: 'https://subratsahu.me/shiroe/',
   },
   {
     id: '08',
@@ -138,7 +138,7 @@ export const PROJECTS = [
       'Production-inspired payment and order lifecycle engine emphasizing idempotency, transactional safety, webhook verification, and clean state transitions.',
     tags: ['TypeScript', 'Node.js', 'APIs', 'Payments'],
     variant: 'grid',
-    url: 'https://subratsahu3.github.io/paypal-order-engine/',
+    url: 'https://subratsahu.me/paypal-order-engine/',
   },
   {
     id: '10',
